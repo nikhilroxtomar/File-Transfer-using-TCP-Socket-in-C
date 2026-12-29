@@ -1,9 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <string.h>
-#include <arpa/inet.h>
-#define SIZE 1024
+#include "headers.h"
 
 void send_file(FILE *fp, int sockfd){
   int n;
@@ -12,10 +7,12 @@ void send_file(FILE *fp, int sockfd){
   while(fgets(data, SIZE, fp) != NULL) {
     if (send(sockfd, data, sizeof(data), 0) == -1) {
       perror("[-]Error in sending file.");
+      fclose(fp); //closed Fp (FILE ptr)
       exit(1);
     }
     bzero(data, SIZE);
   }
+  fclose(fp); //closed Fp (FILE ptr)
 }
 
 int main(){

@@ -1,8 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <arpa/inet.h>
-#define SIZE 1024
+#include "headers.h"
 
 void write_file(int sockfd){
   int n;
@@ -20,6 +16,7 @@ void write_file(int sockfd){
     fprintf(fp, "%s", buffer);
     bzero(buffer, SIZE);
   }
+  fclose(fp);
   return;
 }
 
